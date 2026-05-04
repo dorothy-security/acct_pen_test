@@ -1,0 +1,70 @@
+---
+
+## File: `.gitignore`
+
+```gitignore
+# Binaries / Build output
+*.exe
+*.bin
+*.so
+*.dylib
+build/
+dist/
+
+# Go specific
+*.mod
+*.sum
+vendor/
+
+# Python specific
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+
+# Certificates / Secrets
+*.pem
+*.key
+*.crt
+certificates/
+certs/
+
+# Infrastructure
+infrastructure/.terraform/
+*.tfstate
+*.tfstate.backup
+
+# Data
+*.db
+*.sqlite
+*.sqlite3
+gophish/gophish.db
+evilginx-data/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Config with secrets
+infrastructure/*.env
+**/config.json
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Docker
+docker-compose.override.yml
+
+# Temp
+tmp/
+temp/

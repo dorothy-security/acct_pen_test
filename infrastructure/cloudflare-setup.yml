@@ -1,0 +1,83 @@
+# Cloudflare Setup for Phishing Infrastructure
+
+## Why Cloudflare?
+
+Using Cloudflare as a CDN/proxy in front of your phishing VPS provides:
+
+1. **IP obfuscation** — Target's true origin IP hidden behind Cloudflare
+2. **SSL termination** — Cloudflare handles HTTPS, your VPS can use self-signed certs
+3. **DDoS protection** — Prevents takedowns during active campaigns
+4. **Geolocation routing** — Only serve traffic from target countries
+5. **Bot filtering** — Blocks automated scanners and sandboxes
+
+## Setup Instructions
+
+### Step 1: Create Cloudflare Account
+- Sign up at https://dash.cloudflare.com/sign-up
+- Add your phishing domain
+
+### Step 2: Configure DNS
+Add an A record pointing to your VPS IP:
+
+Type: A Name: @ → Your VPS IP (Proxy: ON / Orange Cloud) Name: * → Your VPS IP (Proxy: ON / Orange Cloud)
+
+The orange cloud (proxied) is essential — that's what hides your VPS IP.
+
+### Step 3: SSL/TLS Settings
+
+SSL/TLS encryption mode: Full (Strict)
+
+Requires a valid SSL cert on your origin VPS
+Use Let's Encrypt via acme-ssl-setup.sh
+Minimum TLS Version: 1.2
+
+### Step 4: Security Settings
+
+**WAF / Security Level:**
+- Security Level: High
+- Challenge Passage: 30 minutes
+- Browser Integrity Check: ON
+
+**Rate Limiting Rules (create one):**
+
+Rule name: Phish Lander Protection Requests: 10 URL wildcard: https://.YOUR-DOMAIN.com/ Time period: 10 seconds Action: Block Duration: 60 seconds
+
+
+
+
+
+**Bot Fight Mode:**
+- OFF (this can interfere with legitimate users)
+
+### Step 5: Caching
+
+Create a Page Rule:
+URL: .YOUR-DOMAIN.com/ Cache Level: Bypass
+
+Phishing pages should always be dynamic (live proxied)
+
+
+
+
+### Step 6: Firewall Rules (Optional)
+
+Block all traffic except from target countries:
+Field: Country Operator: is not in Value: [Target Country Codes, e.g. US, CA] Action: Block
+
+
+
+## Architecture with Cloudflare
+
+Target Browser │ ▼ Cloudflare CDN ◄── DNS: YOUR-DOMAIN.com (Proxied) │ │ (Cloudflare sees traffic, not the real VPS IP) ▼ VPS Nginx (port 443) │ ▼ Evilginx2 (port 8443) │ ▼ Real Bank Website
+
+
+## Important Notes
+
+- Cloudflare will see all captured traffic — review their ToS regarding
+  phishing simulations on free plans. Enterprise plans are more permissive.
+- Consider using Cloudflare Teams/Zero Trust if available through your
+  organization.
+- Monitor the Cloudflare dashboard during campaigns for anomaly alerts.
+- Cloudflare may issue warnings if traffic patterns look suspicious —
+  have a legitimate use case ready (e.g., "development testing").
+

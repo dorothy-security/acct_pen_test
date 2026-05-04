@@ -1,0 +1,23 @@
+FROM golang:1.22 AS builder
+
+RUN apt-get update && apt-get install -y git
+
+WORKDIR /build
+RUN git clone https://github.com/kgretzky/evilginx2.git .
+RUN make
+
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get install -y \
+    ca-certificates \
+    iptables \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /build/build/evilginx /app/evilginx
+
+# Create phishlets directory
+RUN mkdir -p /app/phishlets
+
+# Default entrypoint
+WORKDIR /app
+ENTRYPOINT ["/app/evilginx"]

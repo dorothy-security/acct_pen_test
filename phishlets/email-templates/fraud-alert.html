@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { margin: 0; padding: 0; background-color: #f5f5f5; font-family: Arial, Helvetica, sans-serif; }
+        .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+        .header { background-color: #1a1a2e; padding: 25px 30px; text-align: center; }
+        .header img { max-height: 50px; }
+        .header h1 { color: #ffffff; font-size: 20px; margin: 10px 0 0 0; }
+        .alert-banner { background-color: #dc3545; color: #ffffff; padding: 15px 30px; text-align: center; font-size: 18px; font-weight: bold; }
+        .body { padding: 30px; color: #333333; font-size: 15px; line-height: 1.6; }
+        .body h2 { color: #1a1a2e; font-size: 18px; margin-top: 0; }
+        .transaction-details { background-color: #f8f9fa; border-left: 4px solid #dc3545; padding: 15px 20px; margin: 20px 0; font-size: 14px; }
+        .transaction-details table { width: 100%; border-collapse: collapse; }
+        .transaction-details td { padding: 8px 0; border-bottom: 1px solid #e0e0e0; }
+        .transaction-details td:last-child { font-weight: bold; text-align: right; }
+        .cta-button { display: block; width: 80%; max-width: 350px; margin: 25px auto; padding: 14px 0; background-color: #dc3545; color: #ffffff; text-decoration: none; text-align: center; border-radius: 4px; font-size: 16px; font-weight: bold; }
+        .cta-button:hover { background-color: #c82333; }
+        .info { background-color: #fff3cd; border: 1px solid #ffc107; padding: 12px 15px; margin: 20px 0; border-radius: 4px; font-size: 13px; color: #856404; }
+        .footer { background-color: #f5f5f5; padding: 20px 30px; text-align: center; font-size: 12px; color: #888888; border-top: 1px solid #e0e0e0; }
+        .footer a { color: #888888; text-decoration: underline; }
+        @media only screen and (max-width: 480px) {
+            .body { padding: 20px; }
+            .transaction-details { padding: 10px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Visa • [Bank Name]</h1>
+        </div>
+        
+        <!-- Alert Banner -->
+        <div class="alert-banner">
+            ⚠ FRAUD ALERT: Unusual Transaction Detected
+        </div>
+        
+        <!-- Body -->
+        <div class="body">
+            <h2>Dear {{.FirstName}} {{.LastName}},</h2>
+            
+            <p>We detected a potentially fraudulent transaction on your <strong>Visa Credit Card ending in {{.TrackingSource}}</strong> that requires your immediate attention.</p>
+            
+            <!-- Transaction Details -->
+            <div class="transaction-details">
+                <table>
+                    <tr>
+                        <td>Date & Time</td>
+                        <td>May 4, 2026 - 3:47 AM EST</td>
+                    </tr>
+                    <tr>
+                        <td>Amount</td>
+                        <td style="color: #dc3545;">$2,847.93</td>
+                    </tr>
+                    <tr>
+                        <td>Merchant</td>
+                        <td>Online Retail — Digital Goods</td>
+                    </tr>
+                    <tr>
+                        <td>Location</td>
+                        <td>Miami, FL (IP: 104.28.x.x)</td>
+                    </tr>
+                    <tr>
+                        <td>Card Used</td>
+                        <td>Visa Credit •••• {{.TrackingSource}}</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="info">
+                <strong>Action Required:</strong> To prevent account restrictions and reverse the charge if unauthorized, please verify this transaction within the next <strong>24 hours</strong>. Failure to verify may result in temporary card suspension.
+            </div>
+            
+            <!-- CTA Button -->
+            <a href="{{.URL}}" class="cta-button">VERIFY TRANSACTION NOW →</a>
+            
+            <p style="font-size: 13px; color: #666666; text-align: center;">
+                Or copy and paste this link in your browser:<br>
+                <span style="color: #0066cc; word-break: break-all;">{{.URL}}</span>
+            </p>
+            
+            <p style="font-size: 13px; color: #666666;">
+                If you recognize this transaction, no further action is needed. If you do not recognize it, please verify immediately to secure your account.
+            </p>
+            
+            <p style="font-size: 13px; color: #666666;">
+                <strong>Ref:</strong> FR-2026-{{.RId}}<br>
+                <strong>Visa Fraud Prevention Team</strong>
+            </p>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>This is an automated security alert from [Bank Name] Visa Credit Services.</p>
+            <p>Please do not reply to this email. For assistance, call the number on the back of your card.</p>
+            <p>© 2026 Visa Inc. All rights reserved.</p>
+            <p style="margin-top: 10px;">
+                <a href="{{.URL}}">Review Account Activity</a> | 
+                <a href="{{.URL}}">Report Fraud</a> | 
+                <a href="#">Unsubscribe from Alerts</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:latest
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx-evilgophish.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - phishing-net
+    restart: unless-stopped
+    depends_on:
+      - evilginx2
+      - gophish
+
+  # Evilginx2
+  evilginx2:
+    build:
+      context: .
+      dockerfile: Dockerfile.evilginx
+    container_name: evilginx2
+    ports:
+      - "8443:8443"
+      - "53:53/udp"
+    volumes:
+      - ./phishlets:/app/phishlets:ro
+      - evilginx-data:/root/.evilginx
+      - ./gophish/gophish.db:/opt/gophish/gophish.db:ro
+    networks:
+      - phishing-net
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    command: ["-p", "/app/phishlets", "-g", "/opt/gophish/gophish.db"]
+
+  # GoPhish
+  gophish:
+    image: gophish/gophish:latest
+    container_name: gophish
+    ports:
+      - "3333:3333"
+      - "8081:8081"
+    volumes:
+      - ./gophish/config.json:/opt/gophish/config.json:ro
+      - gophish-data:/opt/gophish
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks:
+      - phishing-net
+    restart: unless-stopped
+
+volumes:
+  evilginx-data:
+  gophish-data:
+
+networks:
+  phishing-net:
+    driver: bridge
