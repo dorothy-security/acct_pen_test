@@ -90,4 +90,4 @@ auth_urls:
   - "/dashboard"
   - "/account-summary"
   - "/accounts"
-  - "/myaccounts"
+  - "/myaccounts" 2445 n
